@@ -11,6 +11,10 @@ You can decide whether to use **whispery** through Google Colab (highly recommen
 
 Click the button to open <ins>**whispery**</ins> Notebook in **Google Colab** and follow instructions inside.
 
+You can choose the audio/video files in two ways:
+- **Google Drive** (recommended, much faster for big files): put your files in [Google Drive](https://drive.google.com/drive/my-drive), then select them from the list shown inside the Notebook.
+- **Upload from computer**: upload the files directly to Colab (slow for big files).
+
 
 ## 2. Use with Docker:
 ### Prerequisites:
