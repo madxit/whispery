@@ -12,7 +12,7 @@ There are two ways to use it:
 | **What you need** | A Google account | [Docker Desktop](https://www.docker.com/products/docker-desktop/) |
 | **Speed** | Fast, it can use a free GPU | Slower, it only uses the CPU |
 | **Your files** | Are processed on Google's servers | Never leave your computer |
-| **Options** | Language, model and translation to English, from a menu | Set in the `run.sh` file |
+| **Options** | Language, model and translation to English, from a menu | Set in the command, or in the `run.sh` file |
 
 ## 🚀 Use with Google Colab
 
@@ -27,11 +27,38 @@ There are two ways to use it:
 
 ## 🐳 Use with Docker
 
-### Setup
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it, then choose one of these options:
 
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it.
-2. [Download Whispery](https://github.com/danielemaddaluno/whispery/archive/refs/heads/main.zip) and unzip it.
-3. Put your audio and video files in the `inputs` folder:
+- [Use the Docker image](#option-1-use-the-docker-image) (simpler): run one command, without downloading this project.
+- [Use the Whispery folder](#option-2-use-the-whispery-folder): convert all the files in a folder together, with a double-click on Windows.
+
+In both cases the first run takes longer, because it downloads the Docker image (about 7 GB) and the Whisper model.
+
+### Option 1: use the Docker image
+
+The [`danielemaddaluno/whispery`](https://hub.docker.com/r/danielemaddaluno/whispery) image already contains Whisper and FFmpeg.
+
+1. Open a terminal (PowerShell on Windows) in the folder that contains your audio or video file.
+2. Run this command, with the name of your file instead of `lesson.mp4`:
+
+   ```bash
+   docker run --rm -v "${PWD}:/app" -v whispery-models:/root/.cache/whisper danielemaddaluno/whispery:latest whisper lesson.mp4 --model small --output_dir outputs
+   ```
+
+When it finishes, you will find the [results](#-results) in a new `outputs` folder, next to your file.
+
+To convert more files together, write their names one after the other: `whisper interview.mp3 lesson.mp4 --model small ...`
+
+To update the image to the latest version, run:
+
+```bash
+docker pull danielemaddaluno/whispery:latest
+```
+
+### Option 2: use the Whispery folder
+
+1. [Download Whispery](https://github.com/danielemaddaluno/whispery/archive/refs/heads/main.zip) and unzip it.
+2. Put your audio and video files in the `inputs` folder:
 
    ```
    whispery-main
@@ -45,31 +72,30 @@ There are two ways to use it:
    └── ...
    ```
 
-### Run
+3. Start the conversion:
+   - **Windows**: double-click on `whispery.bat`.
+   - **macOS and Linux**: open a terminal in the unzipped folder and run:
 
-- **Windows**: double-click on `whispery.bat`.
-- **macOS and Linux**: open a terminal in the unzipped folder and run:
+     ```bash
+     ./whispery.sh
+     ```
 
-  ```bash
-  ./whispery.sh
-  ```
+   - **Any system**, as an alternative: open a terminal in the unzipped folder and run:
 
-- **Any system**, as an alternative: open a terminal in the unzipped folder and run:
+     ```bash
+     docker compose up
+     ```
 
-  ```bash
-  docker compose up
-  ```
-
-The first run takes longer, because it downloads the Docker image and the Whisper model. When it finishes, you will find the [results](#-results) in the `outputs` folder.
+When it finishes, you will find the [results](#-results) in the `outputs` folder.
 
 Every run converts all the files in the `inputs` folder, so remove the ones you have already converted.
 
 ### Change the options
 
-By default, Whispery uses the `small` model and detects the language automatically. To change this, edit the `whisper` command in `run.sh`. For example, to use a more accurate (but slower) model with Italian audio:
+By default, Whispery uses the `small` model and detects the language automatically. To change this, edit the options of the `whisper` command: in option 1 it is the last part of the `docker run` command, in option 2 it is in the `run.sh` file. For example, to use a more accurate (but slower) model with Italian audio, replace `--model small` with:
 
 ```bash
-whisper "$f" --model medium --language Italian --output_dir outputs
+--model medium --language Italian
 ```
 
 The available models are listed in the [Whisper documentation](https://github.com/openai/whisper#available-models-and-languages).
